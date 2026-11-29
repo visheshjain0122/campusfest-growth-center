@@ -138,20 +138,31 @@ async function askGemini(text) {
   const decl = TOOLS.map((t) => ({ name: t.name, description: t.description, parameters: t.schema }));
   const contents = history.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
   contents.push({ role: "user", parts: [{ text }] });
+  const wait = addMsg("tool", "Thinking…");
+  try {
   for (let step = 0; step < 10; step++) {
     const url = key ? `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}` : "api/chat";
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system() }] }, contents, tools: [{ functionDeclarations: decl }], generationConfig: { temperature: 0.2 } }) });
-    const j = await res.json(); if (!res.ok) throw new Error((j.error && j.error.message) || "Gemini error " + res.status);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 90000);
+    let res, raw;
+    try {
+      res = await fetch(url, { method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: system() }] }, contents, tools: [{ functionDeclarations: decl }], generationConfig: { temperature: 0.2 } }) });
+      raw = await res.text();
+    } catch (e) { throw new Error(e.name === "AbortError" ? "No reply from the model after 90 s. Try again, or check Vercel › Logs." : "Network error: " + e.message); }
+    finally { clearTimeout(timer); }
+    let j; try { j = JSON.parse(raw); } catch (e) { throw new Error(`Server returned ${res.status} (not JSON): ${raw.slice(0, 160)}`); }
+    if (!res.ok) throw new Error((j.error && j.error.message) || "Gemini error " + res.status);
+    if (j.promptFeedback && j.promptFeedback.blockReason) throw new Error("Blocked by the model: " + j.promptFeedback.blockReason);
     const parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
     contents.push({ role: "model", parts });
     const calls = parts.filter((p) => p.functionCall);
-    if (!calls.length) { const out = parts.map((p) => p.text || "").join("").trim() || "(no answer)"; addMsg("a", out); return out; }
+    if (!calls.length) { const fr = j.candidates && j.candidates[0] && j.candidates[0].finishReason; const out = parts.filter((p) => !p.thought).map((p) => p.text || "").join("").trim() || `(empty reply from the model${fr ? ", finish reason " + fr : ""}; ask again)`; addMsg("a", out); return out; }
     const responses = [];
     for (const c of calls) { const t = TOOLS.find((x) => x.name === c.functionCall.name); const r = t ? await wrapTool(t)(c.functionCall.args || {}) : { error: "unknown tool" }; responses.push({ functionResponse: { name: c.functionCall.name, response: { result: r } } }); }
     contents.push({ role: "user", parts: responses });
   }
   throw new Error("Stopped after 10 tool steps without an answer.");
+  } finally { wait.remove(); }
 }
 
 async function send(text) {
