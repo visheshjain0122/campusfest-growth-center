@@ -1,0 +1,345 @@
+{
+ "history": {
+  "visitors": 2050,
+  "spend": 274000,
+  "registered": 2800
+ },
+ "scenarios": [
+  {
+   "scenario": "Reallocation",
+   "budget": 300000,
+   "beta": 0.6,
+   "visitors": 2542,
+   "walkins": 125,
+   "extra": {
+    "name": "Show-up engine",
+    "cost": 10000,
+    "visitors": 0
+   },
+   "alloc": {
+    "Campus Ambassadors": {
+     "spend": 61600,
+     "visitors": 491
+    },
+    "Paid Social": {
+     "spend": 27900,
+     "visitors": 165
+    },
+    "Creator Partners": {
+     "spend": 17700,
+     "visitors": 85
+    },
+    "College Partnerships": {
+     "spend": 77300,
+     "visitors": 666
+    },
+    "Student Referrals": {
+     "spend": 47200,
+     "visitors": 475
+    },
+    "Organic Search": {
+     "spend": 27700,
+     "visitors": 294
+    },
+    "Community Groups": {
+     "spend": 30300,
+     "visitors": 242
+    }
+   }
+  },
+  {
+   "scenario": "Base",
+   "budget": 300000,
+   "beta": 0.6,
+   "visitors": 2691,
+   "walkins": 125,
+   "extra": {
+    "name": "Show-up engine",
+    "cost": 10000,
+    "visitors": 0
+   },
+   "alloc": {
+    "Campus Ambassadors": {
+     "spend": 61600,
+     "visitors": 517
+    },
+    "Paid Social": {
+     "spend": 27900,
+     "visitors": 192
+    },
+    "Creator Partners": {
+     "spend": 17700,
+     "visitors": 99
+    },
+    "College Partnerships": {
+     "spend": 77300,
+     "visitors": 697
+    },
+    "Student Referrals": {
+     "spend": 47200,
+     "visitors": 499
+    },
+    "Organic Search": {
+     "spend": 27700,
+     "visitors": 309
+    },
+    "Community Groups": {
+     "spend": 30300,
+     "visitors": 254
+    }
+   }
+  },
+  {
+   "scenario": "+ College contingents",
+   "budget": 300000,
+   "beta": 0.6,
+   "visitors": 3073,
+   "walkins": 125,
+   "extra": {
+    "name": "Show-up engine + College contingents",
+    "cost": 50000,
+    "visitors": 600.0
+   },
+   "alloc": {
+    "Campus Ambassadors": {
+     "spend": 43100,
+     "visitors": 417
+    },
+    "Paid Social": {
+     "spend": 27900,
+     "visitors": 192
+    },
+    "Creator Partners": {
+     "spend": 17700,
+     "visitors": 99
+    },
+    "College Partnerships": {
+     "spend": 64800,
+     "visitors": 627
+    },
+    "Student Referrals": {
+     "spend": 47200,
+     "visitors": 499
+    },
+    "Organic Search": {
+     "spend": 27700,
+     "visitors": 309
+    },
+    "Community Groups": {
+     "spend": 21300,
+     "visitors": 205
+    }
+   }
+  },
+  {
+   "scenario": "+ Stronger show-up lift",
+   "budget": 300000,
+   "beta": 0.6,
+   "visitors": 3142,
+   "walkins": 125,
+   "extra": {
+    "name": "Show-up engine + College contingents",
+    "cost": 50000,
+    "visitors": 600.0
+   },
+   "alloc": {
+    "Campus Ambassadors": {
+     "spend": 43100,
+     "visitors": 428
+    },
+    "Paid Social": {
+     "spend": 27900,
+     "visitors": 205
+    },
+    "Creator Partners": {
+     "spend": 17700,
+     "visitors": 105
+    },
+    "College Partnerships": {
+     "spend": 64800,
+     "visitors": 641
+    },
+    "Student Referrals": {
+     "spend": 47200,
+     "visitors": 511
+    },
+    "Organic Search": {
+     "spend": 27700,
+     "visitors": 316
+    },
+    "Community Groups": {
+     "spend": 21300,
+     "visitors": 210
+    }
+   }
+  },
+  {
+   "scenario": "+ Less saturation (beta 0.7)",
+   "budget": 300000,
+   "beta": 0.7,
+   "visitors": 3235,
+   "walkins": 125,
+   "extra": {
+    "name": "Show-up engine + College contingents",
+    "cost": 50000,
+    "visitors": 600.0
+   },
+   "alloc": {
+    "Campus Ambassadors": {
+     "spend": 38100,
+     "visitors": 393
+    },
+    "Paid Social": {
+     "spend": 27900,
+     "visitors": 182
+    },
+    "Creator Partners": {
+     "spend": 17700,
+     "visitors": 93
+    },
+    "College Partnerships": {
+     "spend": 71300,
+     "visitors": 738
+    },
+    "Student Referrals": {
+     "spend": 47200,
+     "visitors": 560
+    },
+    "Organic Search": {
+     "spend": 27700,
+     "visitors": 339
+    },
+    "Community Groups": {
+     "spend": 19800,
+     "visitors": 205
+    }
+   }
+  },
+  {
+   "scenario": "Stretch",
+   "budget": 300000,
+   "beta": 0.7,
+   "visitors": 3310,
+   "walkins": 200,
+   "extra": {
+    "name": "Show-up engine + College contingents",
+    "cost": 50000,
+    "visitors": 600.0
+   },
+   "alloc": {
+    "Campus Ambassadors": {
+     "spend": 38100,
+     "visitors": 393
+    },
+    "Paid Social": {
+     "spend": 27900,
+     "visitors": 182
+    },
+    "Creator Partners": {
+     "spend": 17700,
+     "visitors": 93
+    },
+    "College Partnerships": {
+     "spend": 71300,
+     "visitors": 738
+    },
+    "Student Referrals": {
+     "spend": 47200,
+     "visitors": 560
+    },
+    "Organic Search": {
+     "spend": 27700,
+     "visitors": 339
+    },
+    "Community Groups": {
+     "spend": 19800,
+     "visitors": 205
+    }
+   }
+  },
+  {
+   "scenario": "Downside (beta 0.4)",
+   "budget": 300000,
+   "beta": 0.4,
+   "visitors": 2464,
+   "walkins": 125,
+   "extra": {
+    "name": "Show-up engine",
+    "cost": 10000,
+    "visitors": 0
+   },
+   "alloc": {
+    "Campus Ambassadors": {
+     "spend": 62100,
+     "visitors": 480
+    },
+    "Paid Social": {
+     "spend": 33900,
+     "visitors": 263
+    },
+    "Creator Partners": {
+     "spend": 17700,
+     "visitors": 125
+    },
+    "College Partnerships": {
+     "spend": 73300,
+     "visitors": 569
+    },
+    "Student Referrals": {
+     "spend": 47200,
+     "visitors": 416
+    },
+    "Organic Search": {
+     "spend": 27700,
+     "visitors": 269
+    },
+    "Community Groups": {
+     "spend": 27800,
+     "visitors": 216
+    }
+   }
+  },
+  {
+   "scenario": "Downside, no lift",
+   "budget": 300000,
+   "beta": 0.4,
+   "visitors": 2318,
+   "walkins": 125,
+   "extra": {
+    "name": "Show-up engine",
+    "cost": 10000,
+    "visitors": 0
+   },
+   "alloc": {
+    "Campus Ambassadors": {
+     "spend": 63100,
+     "visitors": 459
+    },
+    "Paid Social": {
+     "spend": 29400,
+     "visitors": 214
+    },
+    "Creator Partners": {
+     "spend": 17700,
+     "visitors": 108
+    },
+    "College Partnerships": {
+     "spend": 75800,
+     "visitors": 551
+    },
+    "Student Referrals": {
+     "spend": 47200,
+     "visitors": 396
+    },
+    "Organic Search": {
+     "spend": 27700,
+     "visitors": 256
+    },
+    "Community Groups": {
+     "spend": 28800,
+     "visitors": 209
+    }
+   }
+  }
+ ]
+}
