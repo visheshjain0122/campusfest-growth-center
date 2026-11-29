@@ -15,7 +15,7 @@ function limited(ip) {
 }
 
 module.exports = async (req, res) => {
-  const key = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const key = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "GET") return res.status(200).json({ ok: true, configured: !!key, model });
   if (req.method !== "POST") return res.status(405).json({ error: { message: "Use POST" } });
@@ -41,3 +41,5 @@ module.exports = async (req, res) => {
     return res.status(502).json({ error: { message: "Upstream error: " + e.message } });
   }
 };
+
+module.exports.config = { maxDuration: 60 };
