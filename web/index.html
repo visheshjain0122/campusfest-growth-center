@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusFest Growth Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE: a newsroom graphics desk running a live campaign — the finding first, the numbers that move it, then the action.
+   IDEA: an operations board; every number traces to source rows, every flag can become a task.
+   PICTURE: the cumulative funnel against its goals, with the as-of marker you can drag through time.
+   COLOUR and TYPE: ice ground, ink type, one hot pink for what needs action; Space Grotesk headings, Inter text.
+   LAYOUT: top bar with date + tabs, content column, AI analyst docked right (overlay on narrow screens). */
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#f4fbfd,#0b2f3d);--ink:light-dark(#06222e,#e6f4f8);
+--soft:light-dark(#3d5965,#9fc0cb);--line:light-dark(#b8d6e0,#1d4757);--hot:#ff2e7e;--hotink:light-dark(#c4004f,#ff6fa5);
+--good:light-dark(#0f6b4f,#5fd3a8);--warn:light-dark(#8a5a00,#f2c14e);--bar:light-dark(#06222e,#8fd0e3);--bar2:light-dark(#7fb3c4,#2f6b80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(24px,3vw,36px)}h2{font-size:22px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;min-height:40px}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button.hot{background:var(--hot);color:#fff;border-color:var(--hot);font-weight:600}
+button.link{border:0;background:none;padding:4px 6px;min-height:0;text-decoration:underline;color:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;font-size:15px}
+label{font-size:13px;color:var(--soft);display:flex;flex-direction:column;gap:4px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(3vw,14px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.brand{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:18px;margin-right:auto}
+.brand small{display:block;font:500 12px Inter,sans-serif;color:var(--soft)}
+.asof{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.asof input[type=range]{width:200px;accent-color:var(--hot)}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;padding:0 max(3vw,14px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.tabs a{padding:10px 14px;color:var(--soft);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--ink);border-color:var(--hot)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+body.ai-open .wrap{grid-template-columns:minmax(0,1fr) 420px}
+main{padding:20px max(3vw,14px) 60px;max-width:1300px;width:100%}
+.finding{margin:4px 0 16px}.finding p{color:var(--soft);margin:6px 0 0;max-width:80ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .l{font-size:13px;color:var(--soft)}.kpi .v{font:700 clamp(24px,2.6vw,32px)/1.1 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:13px;color:var(--soft)}.kpi .meter{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.kpi .meter i{display:block;height:100%;background:var(--bar)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.card h3{margin-bottom:8px}.muted{color:var(--soft);font-size:13px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:6px}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+.frow{display:grid;grid-template-columns:150px minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.frow .b{height:22px;background:var(--line);border-radius:4px;overflow:hidden}.frow .b i{display:block;height:100%;background:var(--bar)}
+.frow .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--soft);font-weight:600;padding:8px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sel td{background:light-dark(#cfe8f0,#123d4e)}tr.click{cursor:pointer}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid currentColor}
+.pill.scale{color:var(--good)}.pill.stop{color:var(--hotink)}.pill.change{color:var(--warn)}.pill.na{color:var(--soft)}
+.att{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.att:last-child{border:0}.att .t{flex:1}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:120px}
+.task{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;background:var(--bg)}
+.task .meta{font-size:12px;color:var(--soft)}.task .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.task select{min-height:32px;padding:4px 6px;font-size:13px}
+.note{font-size:13px;color:var(--soft);border-left:3px solid var(--hot);padding:4px 10px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;display:none}
+.big{font:700 clamp(36px,5vw,56px)/1 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.slider{display:grid;grid-template-columns:170px minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.slider input{accent-color:var(--hot);min-height:0}
+/* AI panel */
+aside.ai{border-left:1px solid var(--line);background:var(--panel);height:calc(100vh - 0px);position:sticky;top:0;display:none;flex-direction:column}
+body.ai-open aside.ai{display:flex}
+.ai .head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.ai .head h2{font-size:18px;margin-right:auto}
+.msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 12px;border-radius:12px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.msg.u{background:var(--ink);color:var(--bg);align-self:flex-end;max-width:90%}
+.msg.a{background:var(--bg);border:1px solid var(--line)}
+.msg.tool{font-size:12px;color:var(--soft);background:none;padding:0 4px}
+.msg.err{border:1px solid var(--hot)}
+.prop{border:2px solid var(--hot);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:14px}
+.prop .row{display:flex;gap:8px;margin-top:8px}
+.ai form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.ai textarea{flex:1;resize:none;min-height:44px;max-height:140px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}.chips button{font-size:12px;min-height:30px;padding:4px 10px;border-radius:999px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30}
+body.ai-open .fab{display:none}
+@media(max-width:1000px){body.ai-open .wrap{grid-template-columns:minmax(0,1fr)}aside.ai{position:fixed;inset:0;z-index:50;height:100vh}.grid2{grid-template-columns:minmax(0,1fr)}.board{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.frow{grid-template-columns:100px minmax(0,1fr) 60px}.slider{grid-template-columns:110px minmax(0,1fr) 70px}.asof input[type=range]{width:130px}table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.kpi .meter i,.frow .b i{transition:width .4s ease}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">CampusFest Growth Center<small>Attendee growth · CampusFest 2025 data · Challenge A</small></div>
+  <div class="asof">
+    <label for="asof-date" style="flex-direction:row;align-items:center;gap:6px">As of
+      <input type="date" id="asof-date"></label>
+    <input type="range" id="asof-range" aria-label="Snapshot date">
+    <span id="phase" class="pill na"></span>
+  </div>
+  <span id="store-mode" class="muted"></span>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <a href="#overview" data-tab="overview">Overview</a>
+  <a href="#campaigns" data-tab="campaigns">Campaigns</a>
+  <a href="#execution" data-tab="execution">Execution</a>
+  <a href="#plan" data-tab="plan">Plan 2026</a>
+  <a href="#data" data-tab="data">Data &amp; settings</a>
+</nav>
+<div class="wrap">
+  <main id="main"><p class="muted">Loading data…</p></main>
+  <aside class="ai" aria-label="AI growth analyst">
+    <div class="head"><h2>AI growth analyst</h2><span id="ai-provider" class="muted"></span><button class="link" id="ai-clear">Clear</button><button id="ai-close" aria-label="Close analyst">Close</button></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="ai-form"><textarea id="ai-in" rows="2" placeholder="Ask about campaigns, budget, tasks…" aria-label="Message"></textarea><button class="primary" id="ai-send">Send</button></form>
+  </aside>
+</div>
+<button class="fab hot" id="ai-open">Ask the AI analyst</button>
+<div class="toast" id="toast" role="status"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="ai.js"></script>
+</body>
+</html>
